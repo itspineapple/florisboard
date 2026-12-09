@@ -84,23 +84,16 @@ I didn't invent much here. I just found several excellent projects, made them ta
 
 These people deserve the actual credit:
 - **[Samdei Type Mini](https://huggingface.co/samdei/samdei-type-mini)** by **Samdei Labs**.
-
   The model doing the heavy lifting: converting romanized Khmer into Khmer script. Used as-is, without modifying the model. The inference decoder is a Kotlin port of their reference implementation.
-
   Special credit to **Mengsay Loem** and the Samdei Type contributors for making this possible. [Release article](https://huggingface.co/blog/mengsay/samdei-type) · [Technical report](https://github.com/Samdei-Labs/samdei-type/blob/main/paper/samdei-type.pdf).
-
   Apache-2.0.
 
 - **[FlorisBoard](https://github.com/florisboard/florisboard)** by Patrick Goldinger and [the FlorisBoard contributors](https://github.com/florisboard/florisboard/graphs/contributors).
-
   The keyboard itself. Without it, I'd probably be writing an Android keyboard from scratch, which sounds like a terrible use of my remaining lifespan and token.
-
   Apache-2.0.
 
 - **[ONNX Runtime](https://github.com/microsoft/onnxruntime)** by Microsoft.
-
   For running the model locally on Android. Because making a keyboard depend on a remote server would be a particularly stupid design decision.
-
   MIT.
 
 Full credits, licenses, and citations are in [CREDITS.md](CREDITS.md).
