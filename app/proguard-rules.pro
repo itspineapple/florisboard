@@ -27,3 +27,6 @@
 
 # @Serializable and @Polymorphic are used at runtime for polymorphic serialization.
 -keepattributes RuntimeVisibleAnnotations,AnnotationDefault
+
+# ONNX Runtime: classes are looked up from native code (JNI)
+-keep class ai.onnxruntime.** { *; }

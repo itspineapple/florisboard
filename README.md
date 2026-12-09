@@ -29,7 +29,7 @@ It handles mixed Khmer-English input too. Apparently, years of people inventing 
 
 A small privacy note: a keyboard can see practically everything you type. That's already a pretty uncomfortable amount of access. There's no reason to send your typing to another server just to convert it into Khmer.
 
-The ONNX Runtime integration was also stripped of the telemetry-related components/configuration used in this fork. Less unnecessary communication, fewer things to worry about.
+ONNX Runtime ships with telemetry, so it's switched off in code, its startup hook is removed, and the internet permission it sneaks in is removed too. The app has no network access at all, same as upstream FlorisBoard. A keyboard sees everything you type; it has no business phoning home.
 
 ## Where the interesting bits live
 
