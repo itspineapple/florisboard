@@ -228,7 +228,7 @@ class FlorisLocale private constructor(val base: Locale) {
      */
     val supportsAutoSpace: Boolean
         get() = when (language) {
-            "zh", "ko", "jp", "th" -> false
+            "zh", "ko", "jp", "th", "km" -> false
             else -> true
         }
 

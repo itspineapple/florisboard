@@ -114,7 +114,7 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
             KeyboardMode.PHONE2,
             -> false
             else -> activeState.keyVariation != KeyVariation.PASSWORD &&
-                prefs.suggestion.enabled.get()// &&
+                (prefs.suggestion.enabled.get() || nlpManager.providerForcesSuggestionOn(subtypeManager.activeSubtype))// &&
             //!instance.inputAttributes.flagTextAutoComplete &&
             //!instance.inputAttributes.flagTextNoSuggestions
         }
@@ -498,8 +498,12 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
     }
 
     fun tryPerformEnterCommitRaw(): Boolean {
-        return if (subtypeManager.activeSubtype.primaryLocale.language.startsWith("zh") && activeContent.composing.length > 0) {
+        val language = subtypeManager.activeSubtype.primaryLocale.language
+        return if (language.startsWith("zh") && activeContent.composing.length > 0) {
             finalizeComposingText(activeContent.composingText)
+        } else if (language == "km" && activeContent.composing.length > 0) {
+            // Khmer romanized: Enter commits the top conversion, like tapping the first candidate.
+            finalizeComposingText(nlpManager.activeCandidates.firstOrNull()?.text?.toString() ?: activeContent.composingText)
         } else {
             false
         }

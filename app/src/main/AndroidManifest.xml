@@ -159,6 +159,12 @@
                 tools:node="remove"/>
         </provider>
 
+        <!-- A keyboard must not phone home: drop ONNX Runtime's telemetry initializer -->
+        <provider
+            android:name="ai.onnxruntime.TelemetryInitializer"
+            android:authorities="${applicationId}.onnxruntime_telemetry_initializer"
+            tools:node="remove"/>
+
     </application>
 
 </manifest>

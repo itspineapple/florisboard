@@ -701,6 +701,19 @@
       }
     },
     {
+      "languageTag": "km-KH",
+      "composer": "org.florisboard.composers:appender",
+      "nlpProviders": {
+        "spelling": "org.florisboard.nlp.providers.latin",
+        "suggestion": "org.florisboard.nlp.providers.khmer.roman"
+      },
+      "currencySet": "org.florisboard.currencysets:dollar",
+      "popupMapping": "org.florisboard.localization:en",
+      "preferred": {
+        "characters": "org.florisboard.layouts:qwerty"
+      }
+    },
+    {
       "languageTag": "zh-CN-zhengma",
       "composer": "org.florisboard.composers:appender",
       "nlpProviders": {

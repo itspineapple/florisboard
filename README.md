@@ -1,3 +1,114 @@
+# Finally, Your Khmer Keyboard Gets It
+> *You already type Khmer in English letters. Your keyboard should probably figure that out.*
+
+Let's be honest. When you text your friends, you probably don't open a Khmer keyboard and spend the next five minutes hunting for the right consonant and its subscript.
+
+You type `ot dg te` and call it a day.
+
+This fork of [FlorisBoard](https://github.com/florisboard/florisboard) takes that habit and does something useful with it. Type Khmer the way you normally do, using Latin letters, and it converts your text into actual Khmer script as you type.
+
+Think Pinyin, except nobody agreed on the romanization rules.
+
+```text
+you type:    knhom jong tov phsar
+you get:     ខ្ញុំចង់ទៅផ្សារ
+```
+
+**No standardized romanization to memorize.** People write Khmer differently in Latin letters. Is it `knhom`, `nh`, or `khnhom`? Depends on the person, the conversation, and possibly how much sleep they got. The model was trained on real-world romanized Khmer rather than a rigid transliteration standard, so you can type more naturally.
+
+**English words can stay English.** `ot mean wifi te` → អត់មាន wifi ទេ.
+
+It handles mixed Khmer-English input too. Apparently, years of people inventing their own romanization conventions have finally amounted to something useful.
+## How it works
+
+- **Type a phrase.** Your Latin input stays underlined while you type. The candidate bar shows its Khmer conversion.
+- **Keep typing.** Spaces continue the current phrase instead of immediately committing it.
+- **Commit when ready.** Tap the Khmer candidate or press Enter to insert it. No unnecessary spaces between Khmer words.
+- **Changed your mind?** The original Latin input is available as a candidate too. Your questionable spelling choices remain your own.
+- **Runs locally.** The conversion model runs on your phone through ONNX Runtime. No server is involved in the inference process. The model itself is roughly 7 MiB.
+
+A small privacy note: a keyboard can see practically everything you type. That's already a pretty uncomfortable amount of access. There's no reason to send your typing to another server just to convert it into Khmer.
+
+The ONNX Runtime integration was also stripped of the telemetry-related components/configuration used in this fork. Less unnecessary communication, fewer things to worry about.
+
+## Where the interesting bits live
+
+Curious about how this works? The Khmer implementation lives in:
+
+- `ime/nlp/khmer/` - Kotlin implementation of the conversion pipeline.
+- `assets/khmer/` - Model and associated assets.
+
+The model is [Samdei Type Mini](https://huggingface.co/samdei/samdei-type-mini), and the decoder is a Kotlin port of [the original Samdei Type implementation](https://github.com/Samdei-Labs/samdei-type).
+
+## Try it
+
+This is a personal fork, so you'll have to build it yourself. Civilization has not reached the point where everything comes with a convenient installer.
+
+1. Check out the `khmer` branch.
+2. Build the debug APK:
+
+   ```bash
+   ./gradlew assembleDebug
+   ```
+
+3. Install the resulting APK.
+4. Enable FlorisBoard in Android's keyboard settings.
+5. Open FlorisBoard's **Languages & Layouts**, tap **+**, and select **Khmer (Cambodia)**.
+6. Open a chat and type:
+
+   ```text
+   sok sabay te
+   ```
+
+   You should get:
+
+   ```text
+   សុខសប្បាយទេ
+   ```
+
+Congratulations. You can now type Khmer the way you've probably been typing it for years.
+
+## The fine print
+
+A few things worth knowing before anyone gets too excited:
+
+- **Personal project.** This is an independent fork of FlorisBoard. It is not affiliated with or endorsed by the original project. Please don't send upstream maintainers bug reports about changes made here.
+- **Based on an older version.** This fork uses the `v0.6.0-alpha02` tag because upstream `main` is undergoing a substantial rewrite of its input code. Rebasing onto that mid-rewrite would be a fun way to waste a weekend.
+- **AI-slop.** The Khmer implementation was developed with help from an AI agent. FlorisBoard's [AI policy](AI_POLICY.md) does not permit AI-written contributions upstream, so this work stays in its own fork.
+
+This is a side project, not a replacement for every Khmer input method. It works well enough to be useful, and that's a decent place to start.
+
+## The questionable existence of this thing is made possible by
+
+I didn't invent much here. I just found several excellent projects, made them talk to each other, and hoped Android wouldn't complain.
+
+These people deserve the actual credit:
+- **[Samdei Type Mini](https://huggingface.co/samdei/samdei-type-mini)** by **Samdei Labs**.
+
+  The model doing the heavy lifting: converting romanized Khmer into Khmer script. Used as-is, without modifying the model. The inference decoder is a Kotlin port of their reference implementation.
+
+  Special credit to **Mengsay Loem** and the Samdei Type contributors for making this possible. [Release article](https://huggingface.co/blog/mengsay/samdei-type) · [Technical report](https://github.com/Samdei-Labs/samdei-type/blob/main/paper/samdei-type.pdf).
+
+  Apache-2.0.
+
+- **[FlorisBoard](https://github.com/florisboard/florisboard)** by Patrick Goldinger and [the FlorisBoard contributors](https://github.com/florisboard/florisboard/graphs/contributors).
+
+  The keyboard itself. Without it, I'd probably be writing an Android keyboard from scratch, which sounds like a terrible use of my remaining lifespan and token.
+
+  Apache-2.0.
+
+- **[ONNX Runtime](https://github.com/microsoft/onnxruntime)** by Microsoft.
+
+  For running the model locally on Android. Because making a keyboard depend on a remote server would be a particularly stupid design decision.
+
+  MIT.
+
+Full credits, licenses, and citations are in [CREDITS.md](CREDITS.md).
+
+---
+
+*Everything below this line is the original FlorisBoard README. It is kept here for upstream project information and has not been rewritten.*
+
 <img align="left" width="80" height="80"
 src=".github/repo_icon.png" alt="App icon">
 
@@ -128,6 +239,10 @@ dev.patrickgold.florisboard.beta<br>
   [Kotlin](https://github.com/Kotlin)
 * [KotlinX serialization library](https://github.com/Kotlin/kotlinx.serialization) by
   [Kotlin](https://github.com/Kotlin)
+* [ONNX Runtime](https://github.com/microsoft/onnxruntime) by
+  [Microsoft](https://github.com/microsoft) (added in this fork)
+* [Samdei Type Mini](https://huggingface.co/samdei/samdei-type-mini) model by
+  Mengsay Loem and The Samdei Type Authors (added in this fork)
 
 Many thanks to [Nikolay Anzarov](https://www.behance.net/nikolayanzarov) ([@BloodRaven0](https://github.com/BloodRaven0)) for designing and providing the main app icons to this project!
 
