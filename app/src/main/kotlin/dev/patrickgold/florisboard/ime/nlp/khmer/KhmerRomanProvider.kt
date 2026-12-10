@@ -85,7 +85,10 @@ class KhmerRomanProvider(val context: Context) : SuggestionProvider {
         }
     }
 
-    /** The trailing run of ASCII letters and spaces after the last commit, without its leading spaces. */
+    /**
+     * The trailing run of ASCII letters, digits and spaces after the last commit, starting at its first letter.
+     * Digits are kept because chat spelling writes ៗ as "2" (kmeng2 -> ក្មេងៗ); a run of only digits stays plain.
+     */
     override suspend fun determineLocalComposing(
         subtype: Subtype,
         textBeforeSelection: CharSequence,
@@ -94,10 +97,10 @@ class KhmerRomanProvider(val context: Context) : SuggestionProvider {
     ): EditorRange {
         val end = textBeforeSelection.length
         var start = end
-        while (start > localLastCommitPosition.coerceAtLeast(0) && textBeforeSelection[start - 1].let { it == ' ' || it in 'a'..'z' || it in 'A'..'Z' }) {
+        while (start > localLastCommitPosition.coerceAtLeast(0) && textBeforeSelection[start - 1].let { it == ' ' || it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' }) {
             start--
         }
-        while (start < end && textBeforeSelection[start] == ' ') start++
+        while (start < end && textBeforeSelection[start].let { it == ' ' || it in '0'..'9' }) start++
         return if (start < end) EditorRange(start, end) else EditorRange.Unspecified
     }
 
