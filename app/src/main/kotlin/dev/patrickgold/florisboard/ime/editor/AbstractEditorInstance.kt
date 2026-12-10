@@ -291,7 +291,10 @@ abstract class AbstractEditorInstance(context: Context) {
     abstract fun determineComposer(composerName: ExtensionComponentName): Composer
 
     protected open fun shouldDetermineComposingRegion(editorInfo: FlorisEditorInfo): Boolean {
-        return editorInfo.isRichInputEditor && !editorInfo.inputAttributes.flagTextNoSuggestions
+        // A provider that forces suggestions on (romanized Khmer) is an input method, not a hint: it needs
+        // composing even where the app asks for no suggestions (browser address bars, many web fields).
+        return editorInfo.isRichInputEditor && (!editorInfo.inputAttributes.flagTextNoSuggestions ||
+            nlpManager.providerForcesSuggestionOn(subtypeManager.activeSubtype))
     }
 
     private suspend fun determineLocalComposing(
